@@ -24,6 +24,30 @@
           "value": "用解及其导数的充要判据刻画有限维约化在实区与复区的正则和奇异水平分别产生的解。"
         }
       },
+      "review": {
+        "boundary_cases": "The real region includes the spectral diagonal away from the pole and uses the ambient momentum derivative there. The joint orbit stays within its selected region and the rational potential domain.",
+        "correspondence": {
+          "conclusion": "Reconstruction on the specified level in the chosen region with the chosen label is equivalent to the field equations, inverse-state identities, extra derivative conditions and the corresponding repeated-root test.",
+          "correspondence": "The source formulas use the fourth-power coefficient of the quintic in the Galilean translation. Applying this translation to the joint flow changes its time Hamiltonian by the corresponding multiple of the space Hamiltonian.",
+          "definitions": "The companion matrix defines the rational potential. The first and second Hamiltonians combine it with the quadratic canonical expressions on the complement of the pole. The regional label is defined by critical points on the common level.",
+          "hypotheses": "The potential polynomial is real, monic and of degree five with five different real roots and positive constant term. Both fields are smooth and real on an arbitrary nonempty connected open set in the time-space plane.",
+          "reviewer": "site-review-6BJjAR4GpwDfEkJR5jJ3w4Ly7ExtI9pyLNgsU4FVr0U",
+          "scope": "The two spectral regions and two level labels give the four cases asked for in Problem Nineteen. The domain excludes the pole, where the original authors separately ask the cuspon question in Problem Twenty.",
+          "source_statement": "Problem Nineteen in section four, subsection three, page thirty-three asks which Camassa–Holm solutions arise from regular and singular flows in each of the real and complex regions."
+        },
+        "dependencies": "The formulation uses the companion Hamiltonian construction, the commuting space and time directions, the Galilean shift and the rational separation relation in the original paper. The repeated-root and reverse reconstruction implications remain obligations of the frozen target.",
+        "domains": "The phase and level variables are real. The fields and the orbit have an open connected time-space domain. The nonreal roots are tested after extending the separation polynomial to the complex numbers.",
+        "evidence": {
+          "audit_sha256": "c7e043aad62c5f1fd121ea98750e2035a3aa5c109877acc02df50912cbda570a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96e5def639f63b082890b3d2edee2fdfa63afff52af807c86ab88858bb7190bd"
+        },
+        "nonvacuity": "The biconditional compares exact reconstruction with a field test at any admissible fixed data. An empty regional level has no orbit and cannot contain a reconstructed state satisfying the test.",
+        "preparer": "site-publication-d8246c884788059c0d9988f221ef071c2aafa479",
+        "reviewer": "site-review-6BJjAR4GpwDfEkJR5jJ3w4Ly7ExtI9pyLNgsU4FVr0U",
+        "source_sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c",
+        "target_digest": "116a7d5eea2f953c856177bf5fdb51878f2d23dfc2eab9dccf1135fd33e3b1f9"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "d8246c884788059c0d9988f221ef071c2aafa479",
         "sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "116a7d5eea2f953c856177bf5fdb51878f2d23dfc2eab9dccf1135fd33e3b1f9"
     }
   }
