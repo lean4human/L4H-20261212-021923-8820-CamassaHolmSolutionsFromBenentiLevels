@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c$ be a real monic quintic with five distinct real roots and $k=c(0)>0$. Write $a=[\\lambda^4]c$ and $b=[\\lambda^3]c$. Use the rational Benenti system with $m(\\lambda)=\\lambda$ and canonical coordinates $(w,z,p_1,p_2)$ on the domain $z\\ne 0$. Set",
+      "id": "quintic-data",
+      "lean_fragment": "  ∀ c : Polynomial ℝ, c.Monic → c.natDegree = 5 → 0 < c.eval 0 →\n    (∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →\n    let a := c.coeff 4\n    let b := c.coeff 3\n    let k := c.eval 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c$ be a real monic quintic with five distinct real roots and $k=c(0)>0$. Write $a=[\\lambda^4]c$ and $b=[\\lambda^3]c$. Use the rational Benenti system with $m(\\lambda)=\\lambda$ and canonical coordinates $(w,z,p_1,p_2)$ on the domain $z\\ne 0$. Set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)M^{-1}=g_1 M+g_2 I,\\qquad h=h_0+g_1,\\qquad f=f_0-g_2,\n$$\nwhere\n$$\nh_0=p_1p_2+\\tfrac12 wp_2^2,\\qquad\nf_0=\\tfrac12\\bigl(-p_1^2-2wp_1p_2+(z-w^2)p_2^2\\bigr).\n$$",
+      "id": "hamiltonian-pair",
+      "lean_fragment": "    let h (s : Phase) : ℝ :=\n      let (w, z, p₁, p₂) := s\n      p₁ * p₂ + w * p₂ ^ 2 / 2 - w ^ 3 + 2 * w * z + a * (w ^ 2 - z)\n        - b * w + c.coeff 2 - k / z\n    let f (s : Phase) : ℝ :=\n      let (w, z, p₁, p₂) := s\n      (-(p₁ ^ 2) - 2 * w * p₁ * p₂ + (z - w ^ 2) * p₂ ^ 2) / 2\n        - (-(w ^ 2) * z + z ^ 2 + a * w * z - b * z + c.coeff 1 - k * w / z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c$ be a real monic quintic with five distinct real roots and $k=c(0)>0$. Write $a=[\\lambda^4]c$ and $b=[\\lambda^3]c$. Use the rational Benenti system with $m(\\lambda)=\\lambda$ and canonical coordinates $(w,z,p_1,p_2)$ on the domain $z\\ne 0$. Set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)M^{-1}=g_1 M+g_2 I,\\qquad h=h_0+g_1,\\qquad f=f_0-g_2,\n$$\nwhere\n$$\nh_0=p_1p_2+\\tfrac12 wp_2^2,\\qquad\nf_0=\\tfrac12\\bigl(-p_1^2-2wp_1p_2+(z-w^2)p_2^2\\bigr).\n$$\nThe real-eigenvalue region is $w^2-4z\\ge 0$ and the nonreal-eigenvalue region is $w^2-4z<0$. A joint level in a given region is singular if it contains a point in that region where $d(h,f)$ has rank less than two, and is regular otherwise.",
+      "id": "spectral-regions",
+      "lean_fragment": "  let Phase := ℝ × ℝ × ℝ × ℝ\n  let dx (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ :=\n    deriv (fun x : ℝ => v (y.1, x)) y.2\n  let dt (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ :=\n    deriv (fun t : ℝ => v (t, y.2)) y.1\n  let field (K : Phase → ℝ) (s : Phase) : Phase :=\n    let (w, z, p₁, p₂) := s\n    (deriv (fun r : ℝ => K (w, z, r, p₂)) p₁,\n      deriv (fun r : ℝ => K (w, z, p₁, r)) p₂,\n      -(deriv (fun r : ℝ => K (r, z, p₁, p₂)) w),\n      -(deriv (fun r : ℝ => K (w, r, p₁, p₂)) z))\n  let region (nonreal : Bool) (s : Phase) : Prop :=\n    s.2.1 ≠ 0 ∧ (if nonreal then s.1 ^ 2 - 4 * s.2.1 < 0\n                 else 0 ≤ s.1 ^ 2 - 4 * s.2.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real-eigenvalue region is $w^2-4z\\ge 0$ and the nonreal-eigenvalue region is $w^2-4z<0$. A joint level in a given region is singular if it contains a point in that region where $d(h,f)$ has rank less than two, and is regular otherwise.",
+      "id": "regional-critical-level",
+      "lean_fragment": "    let hasCriticalPoint (nonreal : Bool) (E J : ℝ) : Prop :=\n      ∃ s : Phase, region nonreal s ∧ h s = E ∧ f s = J ∧\n        ¬ Function.Surjective (fderiv ℝ (fun r : Phase => (h r, f r)) s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which Camassa–Holm solutions are obtained from the regular and singular levels of the rational Benenti system in each eigenvalue region? Let $D$ be any nonempty connected open domain in the $(t,x)$ plane, let $(q,u)$ be smooth real fields on $D$, and fix a region, a level $(E,J)$ and a choice of regular or singular. The source construction uses the commuting Hamiltonian flows of $h$ in space and $-f$ in time. If $(w,z)$ are the position coordinates of their joint solution on the chosen level and in the chosen region, the reconstructed fields on $D$ are\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$\n\nProve the following necessary and sufficient test for the pair to be reconstructed with the specified region, level and regularity. The fields satisfy $u<0$ and\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$\nFor one constant sign $\\varepsilon\\in\\{-1,1\\}$, set $W=q+a/2$ and $Z=\\varepsilon\\sqrt{-k/u}$. At every point of $D$ the state\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\nlies in the specified region, satisfies $h(s)=E$ and $f(s)=J$, and obeys\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$\nIn the real-eigenvalue region the singular label holds exactly when $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ has a real repeated root. In the nonreal-eigenvalue region it holds exactly when $P_{E,J}$ has a nonreal repeated root. The regular label requires the absence of a repeated root of the corresponding type.",
+      "id": "classification-domain-and-directions",
+      "lean_fragment": "    ∀ (D : Set (ℝ × ℝ)), IsOpen D → IsConnected D →\n      ∀ (q u : ℝ × ℝ → ℝ), ContDiffOn ℝ ⊤ q D → ContDiffOn ℝ ⊤ u D →\n        ∀ (nonreal singular : Bool) (E J : ℝ),\n          (∃ orbit : ℝ × ℝ → Phase, ContDiffOn ℝ ⊤ orbit D ∧\n            (singular = true ↔ hasCriticalPoint nonreal E J) ∧\n            ∀ y ∈ D,\n              let s := orbit y\n              region nonreal s ∧ h s = E ∧ f s = J ∧\n              HasDerivAt (fun x : ℝ => orbit (y.1, x)) (field h s) y.2 ∧\n              HasDerivAt (fun t : ℝ => orbit (t, y.2)) (field timeEnergy s) y.1 ∧\n              q y = s.1 - a / 2 ∧ u y = -k / s.2.1 ^ 2) ↔\n          (∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n            (singular = true ↔ hasRepeatedRoot nonreal E J) ∧\n            let w : ℝ × ℝ → ℝ := fun y => q y + a / 2\n            let z : ℝ × ℝ → ℝ := fun y => sign * Real.sqrt (-k / u y)\n            ∀ y ∈ D,\n              let s : Phase := (w y, z y, dx z y - w y * dx q y, dx q y)\n              u y < 0 ∧ region nonreal s ∧ h s = E ∧ f s = J ∧\n              dt u y = 2 * u y * dx q y + q y * dx u y ∧\n              u y = dx (dx q) y + 2 * q y ∧\n              dt q y + a / 2 * dx q y = dx z y ∧\n              dx (dx z) y = (dx q y) ^ 2 / 2 + w y * dx (dx q) y\n                - (-3 * (w y) ^ 2 + 2 * z y + 2 * a * w y - b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which Camassa–Holm solutions are obtained from the regular and singular levels of the rational Benenti system in each eigenvalue region? Let $D$ be any nonempty connected open domain in the $(t,x)$ plane, let $(q,u)$ be smooth real fields on $D$, and fix a region, a level $(E,J)$ and a choice of regular or singular. The source construction uses the commuting Hamiltonian flows of $h$ in space and $-f$ in time. If $(w,z)$ are the position coordinates of their joint solution on the chosen level and in the chosen region, the reconstructed fields on $D$ are\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$",
+      "id": "joint-flow-and-reconstruction",
+      "lean_fragment": "          (∃ orbit : ℝ × ℝ → Phase, ContDiffOn ℝ ⊤ orbit D ∧\n            (singular = true ↔ hasCriticalPoint nonreal E J) ∧\n            ∀ y ∈ D,\n              let s := orbit y\n              region nonreal s ∧ h s = E ∧ f s = J ∧\n              HasDerivAt (fun x : ℝ => orbit (y.1, x)) (field h s) y.2 ∧\n              HasDerivAt (fun t : ℝ => orbit (t, y.2)) (field timeEnergy s) y.1 ∧\n              q y = s.1 - a / 2 ∧ u y = -k / s.2.1 ^ 2) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following necessary and sufficient test for the pair to be reconstructed with the specified region, level and regularity. The fields satisfy $u<0$ and\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$",
+      "id": "camassa-holm-equations",
+      "lean_fragment": "              u y < 0 ∧ region nonreal s ∧ h s = E ∧ f s = J ∧\n              dt u y = 2 * u y * dx q y + q y * dx u y ∧\n              u y = dx (dx q) y + 2 * q y ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For one constant sign $\\varepsilon\\in\\{-1,1\\}$, set $W=q+a/2$ and $Z=\\varepsilon\\sqrt{-k/u}$. At every point of $D$ the state\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\nlies in the specified region, satisfies $h(s)=E$ and $f(s)=J$, and obeys",
+      "id": "inverse-state-and-level",
+      "lean_fragment": "          (∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n            (singular = true ↔ hasRepeatedRoot nonreal E J) ∧\n            let w : ℝ × ℝ → ℝ := fun y => q y + a / 2\n            let z : ℝ × ℝ → ℝ := fun y => sign * Real.sqrt (-k / u y)\n            ∀ y ∈ D,\n              let s : Phase := (w y, z y, dx z y - w y * dx q y, dx q y)\n              u y < 0 ∧ region nonreal s ∧ h s = E ∧ f s = J ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "lies in the specified region, satisfies $h(s)=E$ and $f(s)=J$, and obeys\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$",
+      "id": "additional-derivative-conditions",
+      "lean_fragment": "              dt q y + a / 2 * dx q y = dx z y ∧\n              dx (dx z) y = (dx q y) ^ 2 / 2 + w y * dx (dx q) y\n                - (-3 * (w y) ^ 2 + 2 * z y + 2 * a * w y - b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the real-eigenvalue region the singular label holds exactly when $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ has a real repeated root. In the nonreal-eigenvalue region it holds exactly when $P_{E,J}$ has a nonreal repeated root. The regular label requires the absence of a repeated root of the corresponding type.",
+      "id": "repeated-root-labels",
+      "lean_fragment": "    let hasRepeatedRoot (nonreal : Bool) (E J : ℝ) : Prop :=\n      let P := Polynomial.C E * Polynomial.X ^ 2 - Polynomial.C J * Polynomial.X - c\n      if nonreal then\n        let Q := P.map (algebraMap ℝ ℂ)\n        ∃ r : ℂ, r.im ≠ 0 ∧ Q.eval r = 0 ∧ Q.derivative.eval r = 0\n      else\n        ∃ r : ℝ, P.eval r = 0 ∧ P.derivative.eval r = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8246c884788059c0d9988f221ef071c2aafa479",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a necessary and sufficient test on the fields and their derivatives for each specified Hamiltonian level and spectral region. The test also identifies the singular levels through repeated roots of the separation polynomial.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed Problem Nineteen and supplied the reconstruction from the commuting flows. Their Problems Fourteen and Seventeen separately ask about the regional critical values.",
+      "motivation": "The rational Benenti reduction turns a nonlinear partial differential equation into a pair of commuting Hamiltonian systems. The source asks how the resulting classical solutions depend on the spectral region and on whether the chosen level contains a critical point.",
+      "statement": "Which Camassa–Holm solutions are obtained from the regular and singular levels of the rational Benenti system in each eigenvalue region? Let $D$ be any nonempty connected open domain in the $(t,x)$ plane, let $(q,u)$ be smooth real fields on $D$, and fix a region, a level $(E,J)$ and a choice of regular or singular. The source construction uses the commuting Hamiltonian flows of $h$ in space and $-f$ in time. If $(w,z)$ are the position coordinates of their joint solution on the chosen level and in the chosen region, the reconstructed fields on $D$ are\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$\n\nProve the following necessary and sufficient test for the pair to be reconstructed with the specified region, level and regularity. The fields satisfy $u<0$ and\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$\nFor one constant sign $\\varepsilon\\in\\{-1,1\\}$, set $W=q+a/2$ and $Z=\\varepsilon\\sqrt{-k/u}$. At every point of $D$ the state\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\nlies in the specified region, satisfies $h(s)=E$ and $f(s)=J$, and obeys\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$\nIn the real-eigenvalue region the singular label holds exactly when $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ has a real repeated root. In the nonreal-eigenvalue region it holds exactly when $P_{E,J}$ has a nonreal repeated root. The regular label requires the absence of a repeated root of the corresponding type.",
+      "title": "Camassa–Holm solutions from regular and singular Benenti levels"
+    },
+    "zh": {
+      "contribution": "目标要求对每个给定水平和谱区，用场及其偏导数给出可重建的充要判据，并用分离多项式对应类型的重根辨认奇异水平。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 给出交换流重建并提出第十九题。他们在第十四题和第十七题另行询问两区的临界水平判据。",
+      "motivation": "有理 Benenti 约化通过两个交换的 Hamilton 流产生 Camassa–Holm 方程的经典解。原题询问谱区以及共同水平是否含临界点如何决定重建所得的解。",
+      "statement": "有理 Benenti 系统在实区和复区的正则水平与奇异水平各重建出哪些 Camassa–Holm 解？取 $(t,x)$ 平面中任意非空连通开域 $D$ 及其上的光滑实值函数对 $(q,u)$，指定特征值区域、共同水平 $(E,J)$ 及正则或奇异的类别。原文用 $h$ 的空间流和 $-f$ 的时间流作重建。设 $(w,z)$ 是这两个 Hamilton 流在指定区域及水平上的联合解的位置坐标，则 $D$ 上的重建公式为\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$\n\n证明下列条件充要地刻画了具有指定区域、水平及正则性类别的重建解。函数对满足 $u<0$ 及\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$\n对某个固定符号 $\\varepsilon\\in\\{-1,1\\}$，令 $W=q+a/2$、$Z=\\varepsilon\\sqrt{-k/u}$。在 $D$ 上每一点，状态\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\n位于指定区域，满足 $h(s)=E$、$f(s)=J$，且\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$\n在实区，奇异当且仅当 $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ 有实重根。在复区，奇异当且仅当 $P_{E,J}$ 有非实重根。正则情形要求没有对应类型的重根。",
+      "title": "Benenti 系统正则与奇异水平重建的 Camassa–Holm 解"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021923-8820-CamassaHolmSolutionsFromBenentiLevels",
+  "review_scope": {
+    "boundary_cases": "The real region includes the spectral diagonal away from the pole and uses the ambient momentum derivative there. The joint orbit stays within its selected region and the rational potential domain.",
+    "correspondence": {
+      "conclusion": "Reconstruction on the specified level in the chosen region with the chosen label is equivalent to the field equations, inverse-state identities, extra derivative conditions and the corresponding repeated-root test.",
+      "correspondence": "The source formulas use the fourth-power coefficient of the quintic in the Galilean translation. Applying this translation to the joint flow changes its time Hamiltonian by the corresponding multiple of the space Hamiltonian.",
+      "definitions": "The companion matrix defines the rational potential. The first and second Hamiltonians combine it with the quadratic canonical expressions on the complement of the pole. The regional label is defined by critical points on the common level.",
+      "hypotheses": "The potential polynomial is real, monic and of degree five with five different real roots and positive constant term. Both fields are smooth and real on an arbitrary nonempty connected open set in the time-space plane.",
+      "reviewer": "site-review-6BJjAR4GpwDfEkJR5jJ3w4Ly7ExtI9pyLNgsU4FVr0U",
+      "scope": "The two spectral regions and two level labels give the four cases asked for in Problem Nineteen. The domain excludes the pole, where the original authors separately ask the cuspon question in Problem Twenty.",
+      "source_statement": "Problem Nineteen in section four, subsection three, page thirty-three asks which Camassa–Holm solutions arise from regular and singular flows in each of the real and complex regions."
+    },
+    "dependencies": "The formulation uses the companion Hamiltonian construction, the commuting space and time directions, the Galilean shift and the rational separation relation in the original paper. The repeated-root and reverse reconstruction implications remain obligations of the frozen target.",
+    "domains": "The phase and level variables are real. The fields and the orbit have an open connected time-space domain. The nonreal roots are tested after extending the separation polynomial to the complex numbers.",
+    "nonvacuity": "The biconditional compares exact reconstruction with a field test at any admissible fixed data. An empty regional level has no orbit and cannot contain a reconstructed state satisfying the test.",
+    "preparer": "site-publication-d8246c884788059c0d9988f221ef071c2aafa479",
+    "reviewer": "site-review-6BJjAR4GpwDfEkJR5jJ3w4Ly7ExtI9pyLNgsU4FVr0U",
+    "source_sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c",
+    "target_digest": "116a7d5eea2f953c856177bf5fdb51878f2d23dfc2eab9dccf1135fd33e3b1f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Four, subsection Three, page Thirty-Three, Problem Nineteen, immediately after the Camassa–Holm reconstruction.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev give the reconstruction from the two commuting Hamiltonian flows. Their Problem Nineteen asks for the resulting solutions over the regular and singular levels in both eigenvalue regions.",
+    "revision": "d8246c884788059c0d9988f221ef071c2aafa479",
+    "sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c"
+  },
+  "source_digest": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c",
+  "sources": {
+    "README.md": {
+      "sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Phase := ℝ × ℝ × ℝ × ℝ\n  let dx (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ :=\n    deriv (fun x : ℝ => v (y.1, x)) y.2\n  let dt (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ :=\n    deriv (fun t : ℝ => v (t, y.2)) y.1\n  let field (K : Phase → ℝ) (s : Phase) : Phase :=\n    let (w, z, p₁, p₂) := s\n    (deriv (fun r : ℝ => K (w, z, r, p₂)) p₁,\n      deriv (fun r : ℝ => K (w, z, p₁, r)) p₂,\n      -(deriv (fun r : ℝ => K (r, z, p₁, p₂)) w),\n      -(deriv (fun r : ℝ => K (w, r, p₁, p₂)) z))\n  let region (nonreal : Bool) (s : Phase) : Prop :=\n    s.2.1 ≠ 0 ∧ (if nonreal then s.1 ^ 2 - 4 * s.2.1 < 0\n                 else 0 ≤ s.1 ^ 2 - 4 * s.2.1)\n  ∀ c : Polynomial ℝ, c.Monic → c.natDegree = 5 → 0 < c.eval 0 →\n    (∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →\n    let a := c.coeff 4\n    let b := c.coeff 3\n    let k := c.eval 0\n    let h (s : Phase) : ℝ :=\n      let (w, z, p₁, p₂) := s\n      p₁ * p₂ + w * p₂ ^ 2 / 2 - w ^ 3 + 2 * w * z + a * (w ^ 2 - z)\n        - b * w + c.coeff 2 - k / z\n    let f (s : Phase) : ℝ :=\n      let (w, z, p₁, p₂) := s\n      (-(p₁ ^ 2) - 2 * w * p₁ * p₂ + (z - w ^ 2) * p₂ ^ 2) / 2\n        - (-(w ^ 2) * z + z ^ 2 + a * w * z - b * z + c.coeff 1 - k * w / z)\n    let timeEnergy (s : Phase) : ℝ := -f s - a / 2 * h s\n    let hasCriticalPoint (nonreal : Bool) (E J : ℝ) : Prop :=\n      ∃ s : Phase, region nonreal s ∧ h s = E ∧ f s = J ∧\n        ¬ Function.Surjective (fderiv ℝ (fun r : Phase => (h r, f r)) s)\n    let hasRepeatedRoot (nonreal : Bool) (E J : ℝ) : Prop :=\n      let P := Polynomial.C E * Polynomial.X ^ 2 - Polynomial.C J * Polynomial.X - c\n      if nonreal then\n        let Q := P.map (algebraMap ℝ ℂ)\n        ∃ r : ℂ, r.im ≠ 0 ∧ Q.eval r = 0 ∧ Q.derivative.eval r = 0\n      else\n        ∃ r : ℝ, P.eval r = 0 ∧ P.derivative.eval r = 0\n    ∀ (D : Set (ℝ × ℝ)), IsOpen D → IsConnected D →\n      ∀ (q u : ℝ × ℝ → ℝ), ContDiffOn ℝ ⊤ q D → ContDiffOn ℝ ⊤ u D →\n        ∀ (nonreal singular : Bool) (E J : ℝ),\n          (∃ orbit : ℝ × ℝ → Phase, ContDiffOn ℝ ⊤ orbit D ∧\n            (singular = true ↔ hasCriticalPoint nonreal E J) ∧\n            ∀ y ∈ D,\n              let s := orbit y\n              region nonreal s ∧ h s = E ∧ f s = J ∧\n              HasDerivAt (fun x : ℝ => orbit (y.1, x)) (field h s) y.2 ∧\n              HasDerivAt (fun t : ℝ => orbit (t, y.2)) (field timeEnergy s) y.1 ∧\n              q y = s.1 - a / 2 ∧ u y = -k / s.2.1 ^ 2) ↔\n          (∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n            (singular = true ↔ hasRepeatedRoot nonreal E J) ∧\n            let w : ℝ × ℝ → ℝ := fun y => q y + a / 2\n            let z : ℝ × ℝ → ℝ := fun y => sign * Real.sqrt (-k / u y)\n            ∀ y ∈ D,\n              let s : Phase := (w y, z y, dx z y - w y * dx q y, dx q y)\n              u y < 0 ∧ region nonreal s ∧ h s = E ∧ f s = J ∧\n              dt u y = 2 * u y * dx q y + q y * dx u y ∧\n              u y = dx (dx q) y + 2 * q y ∧\n              dt q y + a / 2 * dx q y = dx z y ∧\n              dx (dx z) y = (dx q y) ^ 2 / 2 + w y * dx (dx q) y\n                - (-3 * (w y) ^ 2 + 2 * z y + 2 * a * w y - b))\n",
+    "state": "preparing",
+    "target_digest": "116a7d5eea2f953c856177bf5fdb51878f2d23dfc2eab9dccf1135fd33e3b1f9"
+  },
+  "target_id": "proposition"
+}

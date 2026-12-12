@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity excludes zero as a root, and injectivity excludes collisions among the five roots of the potential polynomial.",
+      "clause": "quintic-data",
+      "conclusion": "The scalar used in the translation is the fourth-power coefficient, and the scalar in the reconstruction numerator is the constant term.",
+      "definitions": "Monicity and natural degree five fix the leading coefficient and degree. The next two coefficients are at powers four and three.",
+      "dependencies": "The later potential formulas use the fourth- and third-power coefficients and the value at zero defined here.",
+      "hypotheses": "The value at zero is positive, and an injective list indexed by five positions supplies five distinct real zeros.",
+      "nonvacuity": "Four negative roots and one positive root give a monic quintic with positive constant term, so the restrictions are compatible.",
+      "quantifiers": "The implication ranges over every polynomial with real coefficients satisfying the three source restrictions.",
+      "scope_and_credit": "The restrictions come from the rational case in section four, subsection three, page thirty-one of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reduction by the quadratic characteristic polynomial remains valid on the spectral diagonal, where the companion matrix still has its two off-diagonal entries arranged as in the source.",
+      "clause": "hamiltonian-pair",
+      "conclusion": "The first Hamiltonian adds the first coefficient to its kinetic term. The second subtracts the second coefficient from its kinetic term.",
+      "definitions": "The companion identity reduces the matrix polynomial to a linear combination of the companion matrix and identity. The target uses its two expanded coefficients.",
+      "dependencies": "The companion relation and its inverse provide the two potential expansions. The canonical kinetic terms are the two quadratics in the source.",
+      "hypotheses": "The canonical phase coordinates and the rational choice of the potential require a nonzero determinant of the companion matrix, equal to the second position coordinate.",
+      "nonvacuity": "On the nonzero determinant domain the companion matrix and identity are linearly independent, since the top right entry of the companion matrix is one.",
+      "quantifiers": "Both Hamiltonian functions are evaluated on phase states with real positions and momenta in either eigenvalue region.",
+      "scope_and_credit": "The source gives the companion matrix and the two kinetic terms on page twenty-seven, and specializes to the rational potential on page thirty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero discriminant the phase formulas use canonical coordinates. At a zero second position coordinate the potential has a pole.",
+      "clause": "spectral-regions",
+      "conclusion": "The real case includes zero discriminant. The nonreal case uses the strictly negative discriminant.",
+      "definitions": "The sign of the discriminant of the companion characteristic polynomial distinguishes the real spectrum from the nonreal conjugate pair.",
+      "dependencies": "The real product phase and the companion characteristic polynomial determine these inequalities independently of the momenta.",
+      "hypotheses": "Both predicates require the second position coordinate to be nonzero so the rational Hamiltonians are smooth on the phase domain.",
+      "nonvacuity": "The region predicates are realized by the phase positions with first coordinate zero and second coordinate negative one or positive one respectively.",
+      "quantifiers": "The Boolean region index covers exactly two cases, and domain membership is required pointwise for every phase state used by the classification.",
+      "scope_and_credit": "The source gives the discriminant split in section four, subsection one, and the pole exclusion in subsection three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target takes the differential in ambient canonical phase coordinates, including a real spectral diagonal point away from the pole.",
+      "clause": "regional-critical-level",
+      "conclusion": "The common level is singular in a region exactly when at least one such critical point lies in that region. Its regular label is the complementary predicate.",
+      "definitions": "Failure of surjectivity of the real Fréchet derivative into the real plane is the rank less than two condition for the momentum map.",
+      "dependencies": "The rank test uses the derivatives of the two rational Hamiltonians, which are defined and smooth at any allowed witness.",
+      "hypotheses": "A witness must satisfy the regional phase predicate and attain both fixed Hamiltonian values.",
+      "nonvacuity": "The witness classifies the entire regional level. A reconstructed trajectory on that level can pass through regular points of the momentum map.",
+      "quantifiers": "For the specified region and pair of real values, the singular-level predicate is existential over witnesses on that common level in the same region.",
+      "scope_and_credit": "The regional critical-level interpretation follows the level problem in Problem Fourteen and the critical-value problem in Problem Seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier ranges over classical fields where the orbit stays in its fixed spectral region and away from the rational pole.",
+      "clause": "classification-domain-and-directions",
+      "conclusion": "The biconditional requires reconstruction to imply all field, level and label tests and requires those tests to imply reconstruction with the same fixed data.",
+      "definitions": "An open connected set in the real time-space plane is used for classical solutions. Its connectedness predicate includes nonemptiness.",
+      "dependencies": "The right side depends on canonical Hamiltonians, the regional rank predicate through the polynomial test, and classical partial derivatives.",
+      "hypotheses": "Both smoothness hypotheses concern the fields on the domain. The orbit side also requires a smooth phase map on that domain.",
+      "nonvacuity": "The left witness is a joint orbit with both Hamiltonian equations and exact reconstruction, so the biconditional supplies a membership test for each of the four classes.",
+      "quantifiers": "The domain and the two smooth real fields are universally quantified, as are the two region and class choices and the two real level values.",
+      "scope_and_credit": "Problem Nineteen asks for both the regular and singular flows in both regions. The explicit field test is the criterion to be established by the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second reconstructed field divides by the square of a nonzero second position coordinate. The coordinate change is an invertible linear shear.",
+      "clause": "joint-flow-and-reconstruction",
+      "conclusion": "The physical change of variable subtracts half the fourth-power coefficient times time in both position arguments. The first field then subtracts half that coefficient.",
+      "definitions": "The map in the target uses translated spatial coordinates. Its time generator is negative F minus half the fourth-power coefficient times H.",
+      "dependencies": "The source space and time Hamiltonian equations and the chain rule for the physical shear explain the time generator defined at target line thirty-one.",
+      "hypotheses": "On the source joint solution the space generator is H and the time generator before translation is negative F, as fixed by the Hamiltonian signs.",
+      "nonvacuity": "Both independent slice equations are required. The position equalities specify the fields pointwise from that same phase map.",
+      "quantifiers": "The left side requires one phase-valued map for all points of the domain, with the same designated region and Hamiltonian level throughout.",
+      "scope_and_credit": "The source reconstruction on page thirty-three follows the general time and space convention in sections two and three and the sign definitions on page twenty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The result applies with the sign convention of section four, which also fixes the differential constraint for the rational reduction.",
+      "clause": "camassa-holm-equations",
+      "conclusion": "The time derivative has the source coefficients two and one, and the differential constraint adds twice the first field to its second space derivative.",
+      "definitions": "The two derivative operators are ordinary time and space derivatives on the respective slices, with a second space derivative obtained by iteration.",
+      "dependencies": "The spatial derivative of the second momentum in the H flow gives the source differential constraint. The translated time flow supplies the transport equation.",
+      "hypotheses": "The domain is open and both real fields are smooth there. The reconstructed second field is strictly negative because the constant term is positive.",
+      "nonvacuity": "The sign condition determines a positive square-root argument in inverse reconstruction and remains a condition at every point.",
+      "quantifiers": "The sign inequality and both classical partial differential equations hold at every point in the prescribed domain.",
+      "scope_and_credit": "Both equations occur directly above Problem Nineteen on page thirty-three of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two square-root signs are both available in the real region when admissible. The negative discriminant forces a positive second position in the nonreal region.",
+      "clause": "inverse-state-and-level",
+      "conclusion": "The recovered state must be in the chosen region and achieve both prescribed Hamiltonian values throughout the domain.",
+      "definitions": "The first position adds back the coefficient shift. The second recovers a signed square root. The two momenta are the first space derivative and the stated difference of derivatives.",
+      "dependencies": "The inverse of the source position relations and the derivatives of the first kinetic term in the canonical momenta determine all four components.",
+      "hypotheses": "The second reconstructed field is negative, the constant term is positive and the domain is connected, so the sign choice and square root have their stated domain.",
+      "nonvacuity": "The momenta are determined by the first two canonical equations of the space flow, and membership in the fixed level remains a separate equality for each Hamiltonian.",
+      "quantifiers": "One sign is chosen for the whole connected domain. The resulting position and momentum expressions are evaluated at each point.",
+      "scope_and_credit": "This is the inverse-state part of the proposed answer to Problem Nineteen using the canonical system and reconstruction of the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the derivative in the first position enters the displayed potential term. Its rational part depends on the second position and contributes no first-position derivative.",
+      "clause": "additional-derivative-conditions",
+      "conclusion": "The signs of the coefficient shift and of the spatial potential derivative agree with the displayed equations and the expanded first Hamiltonian.",
+      "definitions": "The shifted time equation uses the first position component of the translated time field. The second condition uses the space equation for the first momentum.",
+      "dependencies": "The coefficient term is the first-position derivative of the potential. The time equation uses the canonical momentum derivative of negative F and the physical shear.",
+      "hypotheses": "The equations concern the recovered first and second positions, and use only ordinary time and space derivatives on the open domain.",
+      "nonvacuity": "The two conditions use different components of the joint Hamiltonian system and express additional restrictions on the two fields beyond the Camassa–Holm equations.",
+      "quantifiers": "Both additional derivative equations hold pointwise for the same sign choice and the same reconstructed state.",
+      "scope_and_credit": "These derivative tests are the explicit criterion to be proved for the problem, with components based on the source Hamiltonians.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial at zero is minus the positive constant term. Zero cannot be a repeated root. A nonreal witness has its distinct conjugate for real coefficients.",
+      "clause": "repeated-root-labels",
+      "conclusion": "Together with the label equivalences at lines forty-six and fifty-four, the two cases compare regional critical-value membership with the matching type of repeated root.",
+      "definitions": "A repeated root is a simultaneous zero of the polynomial and its derivative. Real coefficients are mapped to complex coefficients for the nonreal test.",
+      "dependencies": "The separation polynomial in the rational case follows the relation in section four, subsection three. The classified solution still has to satisfy both level identities.",
+      "hypotheses": "The real case quantifies over real roots, while a complex witness must have nonzero imaginary part.",
+      "nonvacuity": "The level labels depend on the chosen real pair even when the candidate state is not itself a critical point. The regular case requires absence of a witness of the relevant type.",
+      "quantifiers": "The separation polynomial is fixed by the two real level values and the chosen quintic. The root witness is real or nonreal according to the region.",
+      "scope_and_credit": "Problems Fourteen and Seventeen supply the source questions about the regional criterion, which here labels the fields classified in Problem Nineteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96e5def639f63b082890b3d2edee2fdfa63afff52af807c86ab88858bb7190bd",
+  "repository": "lean4human/L4H-20261212-021923-8820-CamassaHolmSolutionsFromBenentiLevels",
+  "reviewer_operation": "site-review-6BJjAR4GpwDfEkJR5jJ3w4Ly7ExtI9pyLNgsU4FVr0U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript specifies the admissible rational system, its two spectral regions, its regular and singular level labels, the original reconstruction, and a necessary and sufficient field test. The target ranges over both regions, both labels, all levels and all smooth real fields on a nonempty connected open domain, preserves both reconstruction relations in physical coordinates, and requires both directions of the test. This accounts for both sentences of Problem Nineteen and leaves the separate pole-crossing question at its own source location.",
+  "source_digest": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c",
+  "target_id": "proposition"
+}
