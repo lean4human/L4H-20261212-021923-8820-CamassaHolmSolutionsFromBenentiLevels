@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-021923-8820-CamassaHolmSolutionsFromBenentiLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which Camassa–Holm solutions are obtained from the regular and singular levels of the rational Benenti system in each eigenvalue region? Let $D$ be any nonempty connected open domain in the $(t,x)$ plane, let $(q,u)$ be smooth real fields on $D$, and fix a region, a level $(E,J)$ and a choice of regular or singular. The source construction uses the commuting Hamiltonian flows of $h$ in space and $-f$ in time. If $(w,z)$ are the position coordinates of their joint solution on the chosen level and in the chosen region, the reconstructed fields on $D$ are\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$\n\nProve the following necessary and sufficient test for the pair to be reconstructed with the specified region, level and regularity. The fields satisfy $u<0$ and\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$\nFor one constant sign $\\varepsilon\\in\\{-1,1\\}$, set $W=q+a/2$ and $Z=\\varepsilon\\sqrt{-k/u}$. At every point of $D$ the state\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\nlies in the specified region, satisfies $h(s)=E$ and $f(s)=J$, and obeys\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$\nIn the real-eigenvalue region the singular label holds exactly when $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ has a real repeated root. In the nonreal-eigenvalue region it holds exactly when $P_{E,J}$ has a nonreal repeated root. The regular label requires the absence of a repeated root of the corresponding type.",
+          "title": "Camassa–Holm solutions from regular and singular Benenti levels",
+          "value": "A necessary and sufficient test on the fields and their derivatives identifies the solutions supplied by each of the real and nonreal regular and singular parts of the finite dimensional reduction."
+        },
+        "zh": {
+          "statement": "有理 Benenti 系统在实区和复区的正则水平与奇异水平各重建出哪些 Camassa–Holm 解？取 $(t,x)$ 平面中任意非空连通开域 $D$ 及其上的光滑实值函数对 $(q,u)$，指定特征值区域、共同水平 $(E,J)$ 及正则或奇异的类别。原文用 $h$ 的空间流和 $-f$ 的时间流作重建。设 $(w,z)$ 是这两个 Hamilton 流在指定区域及水平上的联合解的位置坐标，则 $D$ 上的重建公式为\n$$\nq(t,x)=w(t,x-at/2)-a/2,\\qquad u(t,x)=-k/z(t,x-at/2)^2.\n$$\n\n证明下列条件充要地刻画了具有指定区域、水平及正则性类别的重建解。函数对满足 $u<0$ 及\n$$\nu_t=2u q_x+q u_x,\\qquad u=q_{xx}+2q.\n$$\n对某个固定符号 $\\varepsilon\\in\\{-1,1\\}$，令 $W=q+a/2$、$Z=\\varepsilon\\sqrt{-k/u}$。在 $D$ 上每一点，状态\n$$\ns=(W,Z,Z_x-Wq_x,q_x)\n$$\n位于指定区域，满足 $h(s)=E$、$f(s)=J$，且\n$$\nq_t+(a/2)q_x=Z_x,\\qquad\nZ_{xx}=\\tfrac12 q_x^2+Wq_{xx}-(-3W^2+2Z+2aW-b).\n$$\n在实区，奇异当且仅当 $P_{E,J}(\\lambda)=E\\lambda^2-J\\lambda-c(\\lambda)$ 有实重根。在复区，奇异当且仅当 $P_{E,J}$ 有非实重根。正则情形要求没有对应类型的重根。",
+          "title": "Benenti 系统正则与奇异水平重建的 Camassa–Holm 解",
+          "value": "用解及其导数的充要判据刻画有限维约化在实区与复区的正则和奇异水平分别产生的解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Four, subsection Three, page Thirty-Three, Problem Nineteen, immediately after the Camassa–Holm reconstruction.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev give the reconstruction from the two commuting Hamiltonian flows. Their Problem Nineteen asks for the resulting solutions over the regular and singular levels in both eigenvalue regions.",
+        "revision": "d8246c884788059c0d9988f221ef071c2aafa479",
+        "sha256": "1335075a2c5d718f35d240360e6383d930239b18d5a54e43ad8ca31036f62d1c"
+      },
+      "state": "preparing",
+      "target_digest": "116a7d5eea2f953c856177bf5fdb51878f2d23dfc2eab9dccf1135fd33e3b1f9"
+    }
+  }
 }
